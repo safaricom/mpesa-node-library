@@ -26,9 +26,10 @@ bower_components
 # Compiled binary addons (http://nodejs.org/api/addons.html)
 build/Release
 
-# Dependency directories
+# Dependency directories and lock files
 node_modules/
 jspm_packages/
+package-lock.json
 
 # Typescript v1 declaration files
 typings/
@@ -49,10 +50,11 @@ typings/
 .yarn-integrity
 
 # dotenv environment variables file
-.env
+lib/tests/.env.local
 
 # yarn error-log
 yarn-error.log
 
 # idea
 .idea/
+

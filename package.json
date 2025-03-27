@@ -1,50 +1,72 @@
 {
   "name": "mpesa-node",
   "version": "0.1.3",
-  "description": "Node M-Pesa Library",
+  "description": "M-Pesa Library for Node.js using REST API",
+  "main": "./index.js",
+  "types": "./index.d.ts",
   "repository": {
     "type": "git",
     "url": "https://github.com/safaricom/mpesa-node-library"
   },
-  "main": "src/m-pesa.js",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    }
+  },
   "dependencies": {
-    "axios": "^0.19.0"
+    "axios": "^1.5.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ngrok": "^5.0.0-beta.2",
+    "uuid": "^11.0.5"
   },
   "devDependencies": {
-    "body-parser": "^1.18.2",
-    "dotenv": "^5.0.1",
-    "expect.js": "^0.3.1",
-    "express": "^4.16.3",
-    "got": "^8.3.0",
-    "jsdoc": "^3.5.5",
-    "mocha": "^5.0.1",
-    "ngrok": "^3.0.0",
-    "nyc": "^12.0.2",
-    "standard": "^11.0.0",
-    "supertest": "^3.0.0"
+    "@babel/cli": "^7.25.9",
+    "@babel/core": "^7.25.9",
+    "@babel/polyfill": "7.12.1",
+    "@babel/preset-env": "^7.25.9",
+    "@babel/register": "^7.25.9",
+    "chai": "^5.1.2",
+    "eslint": "^9.19.0",
+    "html-minifier-terser": "^7.2.0",
+    "jsdoc": "^4.0.4",
+    "minami": "^1.2.3",
+    "mocha": "^11.1.0",
+    "prettier": "^3.3.3",
+    "sinon": "^19.0.2",
+    "taffydb": "^2.7.3",
+    "typescript-eslint": "^8.22.0"
   },
   "scripts": {
-    "test": "npm run test-unit && npm run test-integration",
-    "test-unit": "mocha tests/unit/*.test.js",
-    "test-integration": "nyc --reporter=text mocha --exit tests/integrations/*.js"
+    "test": "mocha --require @babel/polyfill --require @babel/register lib/tests/apis/main/**/*.spec.js",
+    "format": "prettier --write .",
+    "docs": "jsdoc -c jsdoc.json"
   },
   "keywords": [
     "mpesa",
-    "mpesa-node",
-    "mpesa-api"
+    "mpesa node js",
+    "mpesa api",
+    "daraja api",
+    "mpesa integration",
+    "mpesa sdk",
+    "mpesa node library",
+    "mpesa node module",
+    "safaricom mpesa",
+    "mpesa payment gateway"
   ],
-  "standard": {
-    "globals": [
-      "describe",
-      "context",
-      "before",
-      "beforeEach",
-      "after",
-      "afterEach",
-      "it",
-      "expect"
-    ]
-  },
   "author": "Geoffrey Mureithi",
-  "license": "MIT"
+  "license": "Apache-2.0",
+  "contributors": [
+    {
+      "name": "Samm waturu",
+      "email": "muiruri.samwel@outlook.com"
+    },
+    {
+      "name": "Dgatere",
+      "email": ""
+    }
+  ]
 }

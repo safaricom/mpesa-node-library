@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>reversals.js - Documentation</title>
+
+    <script src="scripts/prettify/prettify.js"></script>
+    <script src="scripts/prettify/lang-css.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link
+      type="text/css"
+      rel="stylesheet"
+      href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css"
+    />
+    <link
+      type="text/css"
+      rel="stylesheet"
+      href="styles/prettify-tomorrow.css"
+    />
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+    <label for="nav-trigger" class="navicon-button x">
+      <div class="navicon"></div>
+    </label>
+
+    <label for="nav-trigger" class="overlay"></label>
+
+    <nav>
+      <li class="nav-link nav-home-link"><a href="index.html">Home</a></li>
+      <li class="nav-heading"><a href="global.html">Globals</a></li>
+      <li class="nav-item">
+        <span class="nav-item-type type-member">M</span
+        ><span class="nav-item-name"
+          ><a href="global.html#C2BRegister">C2BRegister</a></span
+        >
+      </li>
+      <li class="nav-item">
+        <span class="nav-item-type type-member">M</span
+        ><span class="nav-item-name"
+          ><a href="global.html#b2cRequest">b2cRequest</a></span
+        >
+      </li>
+      <li class="nav-item">
+        <span class="nav-item-type type-member">M</span
+        ><span class="nav-item-name"
+          ><a href="global.html#b2cTopUp">b2cTopUp</a></span
+        >
+      </li>
+      <li class="nav-item">
+        <span class="nav-item-type type-member">M</span
+        ><span class="nav-item-name"
+          ><a href="global.html#balanceQuery">balanceQuery</a></span
+        >
+      </li>
+      <li class="nav-item">
+        <span class="nav-item-type type-member">M</span
+        ><span class="nav-item-name"
+          ><a href="global.html#businessPaybill">businessPaybill</a></span
+        >
+      </li>
+      <li class="nav-item">
+        <span class="nav-item-type type-member">M</span
+        ><span class="nav-item-name"
+          ><a href="global.html#c2bSimulate">c2bSimulate</a></span
+        >
+      </li>
+      <li class="nav-item">
+        <span class="nav-item-type type-member">M</span
+        ><span class="nav-item-name"
+          ><a href="global.html#generateQrCode">generateQrCode</a></span
+        >
+      </li>
+      <li class="nav-item">
+        <span class="nav-item-type type-member">M</span
+        ><span class="nav-item-name"
+          ><a href="global.html#mpesaQuery">mpesaQuery</a></span
+        >
+      </li>
+      <li class="nav-item">
+        <span class="nav-item-type type-member">M</span
+        ><span class="nav-item-name"
+          ><a href="global.html#mpesaSimulate">mpesaSimulate</a></span
+        >
+      </li>
+      <li class="nav-item">
+        <span class="nav-item-type type-member">M</span
+        ><span class="nav-item-name"
+          ><a href="global.html#reversals">reversals</a></span
+        >
+      </li>
+      <li class="nav-item">
+        <span class="nav-item-type type-member">M</span
+        ><span class="nav-item-name"
+          ><a href="global.html#taxRemittance">taxRemittance</a></span
+        >
+      </li>
+      <li class="nav-item">
+        <span class="nav-item-type type-member">M</span
+        ><span class="nav-item-name"
+          ><a href="global.html#transactionStatus">transactionStatus</a></span
+        >
+      </li>
+    </nav>
+
+    <div id="main">
+      <h1 class="page-title">reversals.js</h1>
+
+      <section>
+        <article>
+          <pre
+            class="prettyprint source linenums"
+          ><code>import axios from "axios";
+import {
+  callbackTrigger,
+  encryptSecurityCredential,
+  generateOAuthToken,
+  handleCallbacks,
+  logErrorDetails,
+  throwErrorMessages,
+  validateUrl,
+} from "../utils/helpers.js";
+
+// Globals
+let callbackHandlerInitialized = false;
+let conditionalCallbackData = {};
+
+/**
+ * @name reversals
+ * @description Reverses a C2B M-Pesa transaction. Once a customer pays and there is a need to reverse the transaction, the organization will use this API to reverse the amount.
+ * @summary Reverses an M-pesa transaction
+ * @see {@link https://developer.safaricom.co.ke/APIs/Reversal open external link}
+ * @param {Object} options Options for the reversal API.
+ * @param {string} options.transactionId Transaction ID for reversal (e.g., LKXXXX1234).
+ * @param {number} options.amount Amount to be reversed.
+ * @param {string} options.QueueTimeOutURL URL for timeout transaction details.
+ * @param {string} options.resultURL URL for transaction details.
+ * @param {string} options.remarks Information to be associated with the transaction.
+ * @param {string} options.occasion Information to be associated with the transaction.
+ * @param {number} options.receiverParty Organization receiving the transaction.
+ * @param {string} options.initiator Name of the initiator of the request.
+ * @param {boolean} [options.proErrorLogging] Logs out advanced error details - good for debugging
+ * @returns {Promise&lt;Object>} reversalsResponse and (optional) conditionalCallbackData.
+ */
+async function reversals({
+  transactionId,
+  amount,
+  QueueTimeOutURL,
+  resultURL,
+  receiverParty,
+  initiator,
+  remarks,
+  occasion,
+  proErrorLogging = false,
+}) {
+  if (!callbackHandlerInitialized) {
+    console.info("\x1b[42m\x1b[30m\x1b[1m The default callback handler ('handleReversalCallbacks') was not called. Ignore if handling manually.\x1b[0m",
+    );
+  }
+  try {
+    validateUrl(resultURL, "resultURL");
+    validateUrl(QueueTimeOutURL, "timeoutUrl");
+    const { accessToken, baseURL } = await generateOAuthToken();
+    const req = axios.create({
+      baseURL,
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+    });
+    // default configurations
+    const config = {
+      receiverIdType: "11",
+      commandId: "TransactionReversal",
+    };
+    const responseBody = await req.post("/mpesa/reversal/v1/request", {
+      Initiator: initiator,
+      SecurityCredential: encryptSecurityCredential(),
+      CommandID: config.commandId,
+      TransactionID: transactionId,
+      Amount: amount,
+      ReceiverParty: receiverParty,
+      RecieverIdentifierType: config.receiverIdType,
+      ResultURL: resultURL,
+      QueueTimeOutURL: QueueTimeOutURL,
+      Remarks: remarks,
+      Occasion: occasion,
+    });
+
+    conditionalCallbackData = await callbackTrigger(callbackHandlerInitialized);
+
+    return { reversalsResponse: responseBody.data, conditionalCallbackData };
+  } catch (error) {
+    if (proErrorLogging) {
+      console.info(
+        "\x1b[35m%s\x1b[0m",
+        "Advanced error logging for reversals has been initialized",
+      );
+      logErrorDetails(
+        error,
+        {
+          apiEndpoint: "/mpesa/reversal/v1/request",
+          method: "POST",
+          payload: {
+            transactionId,
+            amount,
+            QueueTimeOutURL,
+            resultURL,
+            receiverParty,
+            initiator,
+            remarks,
+            occasion
+          },
+        },
+        "Transaction reversal error details:",
+      );
+    }
+    throw throwErrorMessages(error);
+  }
+}
+const handleReversalCallbacks = async (app) => {
+  callbackHandlerInitialized = true;
+  await handleCallbacks(app, "reversals");
+};
+
+export { reversals, handleReversalCallbacks };
+</code></pre>
+        </article>
+      </section>
+    </div>
+
+    <br class="clear" />
+
+    <footer>
+      Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.4</a> on
+      Fri Feb 28 2025 10:29:32 GMT+0300 (East Africa Time) using the Minami
+      theme.
+    </footer>
+
+    <script>
+      prettyPrint();
+    </script>
+    <script src="scripts/linenumber.js"></script>
+  </body>
+</html>

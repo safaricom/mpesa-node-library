@@ -1,17 +1,25 @@
 ---
-name: Feature request
-about: Suggest an idea for this project
-
+name: Feature Request
+about: Suggest an improvement or a new idea for this project
+labels: [enhancement, needs-triage]
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+## Feature Description
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
+Provide a clear and concise description of the feature or improvement you are suggesting.
 
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or features you've considered.
+## Problem Statement
 
-**Additional context**
-Add any other context or screenshots about the feature request here.
+Is your feature request addressing a specific problem? Clearly describe the issue or limitation. Example: "It is frustrating when [...]"
+
+## Proposed Solution
+
+Describe the solution you would like to see implemented. Be as detailed as possible.
+
+## Alternative Solutions
+
+List any alternative approaches or workarounds you have considered.
+
+## Additional Context
+
+Include any other relevant details, references, or screenshots that can help clarify the request.
